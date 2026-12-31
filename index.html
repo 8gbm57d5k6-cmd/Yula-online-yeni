@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Yula Online">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Targun | Mesafe & Kilit Hesaplayıcı</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d2e;--panel2:#18263a;--line:#2a3a52;--text:#edf3fb;--muted:#9aabc1;--accent:#65d6b2;--gold:#f3c969;--red:#ff6b6b}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at top,#172941 0,#0b1220 55%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.wrap{max-width:900px;margin:auto;padding:24px 16px 50px}.top{text-align:center;margin:10px 0 24px}.eyebrow{color:var(--accent);letter-spacing:3px;font-size:11px;font-weight:800}.top h1{margin:8px 0;font-size:clamp(27px,6vw,40px)}.top p{margin:0;color:var(--muted)}
+.tabs{display:flex;gap:8px;background:#0a1321;padding:6px;border:1px solid var(--line);border-radius:14px;margin-bottom:16px}.tab{flex:1;border:0;border-radius:10px;padding:13px;background:transparent;color:var(--muted);font-weight:800;letter-spacing:1px;cursor:pointer}.tab.active{background:var(--accent);color:#092019}
+.card{background:linear-gradient(160deg,var(--panel),#101a29);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:14px;box-shadow:0 12px 32px #0003}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}label{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.5px}input,select{appearance:auto;-webkit-appearance:menulist;width:100%;background:#0b1524;border:1px solid #34465f;border-radius:10px;color:var(--text);padding:12px;font:inherit;outline:none}input:focus,select:focus{border-color:var(--accent)}.checks{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px}.check{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}.check input{width:17px;height:17px;accent-color:var(--accent)}
+button.primary{width:100%;margin-top:18px;border:0;border-radius:11px;background:var(--accent);color:#082019;font-weight:900;padding:15px;font-size:15px;cursor:pointer}.result{display:none}.result.show{display:block}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:var(--panel2);border:1px solid var(--line);padding:14px;border-radius:12px}.stat small{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}.stat strong{font-size:clamp(17px,4vw,23px);font-variant-numeric:tabular-nums}.timer{margin-top:12px;text-align:center;padding:22px 10px;border:1px solid #315348;background:#10271f;border-radius:14px}.timer small{color:#a6cdbf}.timer strong{display:block;font-size:clamp(30px,8vw,48px);font-variant-numeric:tabular-nums;color:var(--accent);margin-top:5px}.timer.warn{border-color:#806a31;background:#2b2414}.timer.warn strong{color:var(--gold)}.timer.danger{border-color:#793d43;background:#2b171c}.timer.danger strong{color:var(--red)}.note{color:var(--muted);font-size:12px;line-height:1.6;margin:12px 2px 0}.hidden{display:none!important}.section-title{font-weight:800;margin:0 0 14px}.footer{text-align:center;color:#6f829c;font-size:11px;margin-top:20px}
+@media(max-width:560px){.wrap{padding:18px 12px 36px}.card{padding:15px}.grid{gap:11px}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}.checks{gap:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="eyebrow">TARGUN ONLINE</div><h1>MESAFE <span style="color:var(--accent)">&</span> KİLİT</h1><p>Birlik hareket süresi ve saldırı dönüş hesaplayıcısı</p></header>
+<div class="tabs"><button class="tab active" data-tab="distance">MESAFE</button><button class="tab" data-tab="lock">KİLİT</button></div>
+
+<section id="distancePanel">
+<div class="card">
+<h2 class="section-title">Saldırı bilgileri</h2>
+<div class="grid">
+<div class="field"><label>ULUS</label><select id="dNation"></select></div>
+<div class="field"><label>BİRLİK</label><select id="dUnit"></select></div>
+<div class="field"><label>KAYNAK X</label><input id="dx1" type="number" step="any" placeholder="Örn. 120"></div>
+<div class="field"><label>KAYNAK Y</label><input id="dy1" type="number" step="any" placeholder="Örn. 85"></div>
+<div class="field"><label>HEDEF X</label><input id="dx2" type="number" step="any" placeholder="Örn. 132.5"></div>
+<div class="field"><label>HEDEF Y</label><input id="dy2" type="number" step="any" placeholder="Örn. 85"></div>
+</div>
+<div class="checks"><label class="check"><input id="dDouble" type="checkbox"> Elmaslı 2× hız</label></div>
+<p class="note">Hun eski hesaplaması korunmuştur (1094,4). Göktürk, Selçuklu ve ortak birliklerde 1200,2 katsayısı kullanılır. Mesafe 1 ondalık basamağa yuvarlanır.</p>
+<button class="primary" id="calcDistance">MESAFEYİ HESAPLA</button>
+</div>
+<div class="card result" id="distanceResult">
+<div class="stats"><div class="stat"><small>MESAFE</small><strong id="dDist">—</strong></div><div class="stat"><small>ETKİN HIZ</small><strong id="dSpeed">—</strong></div><div class="stat"><small>YOLCULUK SÜRESİ</small><strong id="dDuration">—</strong></div></div>
+<div class="timer"><small>TAHMİNİ VARIŞA KALAN</small><strong id="dCountdown">—</strong></div>
+<p class="note" id="dArrival"></p>
+</div>
+</section>
+
+<section id="lockPanel" class="hidden">
+<div class="card">
+<h2 class="section-title">Rakip saldırısı</h2>
+<div class="grid">
+<div class="field"><label>RAKİP ULUSU</label><select id="lNation"></select></div>
+<div class="field"><label>RAKİP BİRLİĞİ</label><select id="lUnit"></select></div>
+<div class="field"><label>RAKİP KÖYÜ X</label><input id="lx1" type="number" step="any" placeholder="Örn. 120"></div>
+<div class="field"><label>RAKİP KÖYÜ Y</label><input id="ly1" type="number" step="any" placeholder="Örn. 85"></div>
+<div class="field"><label>HEDEF KÖY X</label><input id="lx2" type="number" step="any" placeholder="Örn. 132.5"></div>
+<div class="field"><label>HEDEF KÖY Y</label><input id="ly2" type="number" step="any" placeholder="Örn. 85"></div>
+<div class="field full"><label>SALDIRININ HEDEFE VARIŞ ZAMANI</label><input id="lArrival" type="datetime-local"></div>
+</div>
+<div class="checks"><label class="check"><input id="lDouble" type="checkbox"> Elmaslı 2× hız</label></div>
+<p class="note">Hun eski hesaplaması korunmuştur (1094,4). Göktürk, Selçuklu ve ortak birliklerde 1200,2 katsayısı kullanılır. Mesafe 1 ondalık basamağa yuvarlanır.</p>
+<button class="primary" id="calcLock">DÖNÜŞ / KİLİT ZAMANINI HESAPLA</button>
+<p class="note">Hesaplama, saldırının hedefe varışından sonra aynı mesafeyi geri döneceği varsayımına dayanır.</p>
+</div>
+<div class="card result" id="lockResult">
+<div class="stats"><div class="stat"><small>MESAFE</small><strong id="lDist">—</strong></div><div class="stat"><small>ETKİN HIZ</small><strong id="lSpeed">—</strong></div><div class="stat"><small>DÖNÜŞ SÜRESİ</small><strong id="lDuration">—</strong></div></div>
+<div class="timer"><small>RAKİBİN DÖNÜŞÜNE KALAN</small><strong id="lCountdown">—</strong></div>
+<p class="note" id="lReturn"></p>
+</div>
+</section>
+<div class="footer">Kalibrasyon: Hun 1094,4 · Göktürk/Selçuklu/Ortak 1200,2 · Mesafe 1 ondalığa yuvarlanır · iPhone uyumlu sürüm</div>
+</div>
+<script>
+const nations={
+"Hun":{"Toygun":72,"Okçu":72,"Tarık":60,"Barlas":81,"Tunga":120,"Talakan":150,"Tarkan":120},
+"Göktürk":{"Karabudun":54,"Keman Keş":60,"Topukçu":48,"Mavi Kurt":75,"Muhafız":90,"Mavi Atlı":120,"Kürşat":90},
+"Selçuklu":{"Gulam":66,"Keman":66,"Selçuk Bey":54,"Alparslan":75,"Kargılı":90,"Atlı Okçu":135,"Sipahi":105},
+"Ortak":{"Mancınık":25,"Topçu":15,"Casus":240}
+};
+// Ulus bazlı kalibrasyon: Hun ölçümleri +%10 hareket bonusu aktifken; Selçuklu katsayısı Alparslan 65,3 hücre / 17:25 ölçümünden.
+// Göktürk ve ortak birlikler için 1200.2 şimdilik geçici referanstır; gerçek oyun ölçümüyle doğrulanmalıdır.
+const K_BY_NATION={"Hun":1094.4,"Göktürk":1200.2,"Selçuklu":1200.2,"Ortak":1200.2};
+const $=id=>document.getElementById(id);
+function fillNation(id){
+  const select = $(id);
+  select.innerHTML = "";
+  ["Hun","Göktürk","Selçuklu"].forEach(n => {
+    const option = document.createElement("option");
+    option.value = n;
+    option.textContent = n;
+    select.appendChild(option);
+  });
+}
+function fillUnits(nationId,unitId){const n=$(nationId).value;let entries=Object.entries(nations[n]);if(n!=="Hun"&&n!=="Göktürk"&&n!=="Selçuklu")entries=[];entries=entries.concat(Object.entries(nations.Ortak));$(unitId).innerHTML=entries.map(([u,s])=>`<option value="${u}">${u} (${s})</option>`).join("")}
+fillNation("dNation");fillNation("lNation");fillUnits("dNation","dUnit");fillUnits("lNation","lUnit");
+$("dNation").addEventListener("change",()=>fillUnits("dNation","dUnit"));$("lNation").addEventListener("change",()=>fillUnits("lNation","lUnit"));
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));$("distancePanel").classList.toggle("hidden",b.dataset.tab!=="distance");$("lockPanel").classList.toggle("hidden",b.dataset.tab!=="lock")}));
+function getData(prefix){let x1=Number($(prefix+"x1").value),y1=Number($(prefix+"y1").value),x2=Number($(prefix+"x2").value),y2=Number($(prefix+"y2").value);if([x1,y1,x2,y2].some(v=>!Number.isFinite(v))||[prefix+"x1",prefix+"y1",prefix+"x2",prefix+"y2"].some(id=>$(id).value===""))throw Error("Lütfen dört koordinatı da gir.");let nation=$(prefix+"Nation").value,unit=$(prefix+"Unit").value;let speed=nations[nation][unit]??nations.Ortak[unit];if($(prefix+"Double").checked)speed*=2;let rawDist=Math.hypot(x2-x1,y2-y1);let dist=Math.round(rawDist*10)/10;let k=K_BY_NATION[nations[nation][unit]===undefined?"Ortak":nation];return {dist,speed,seconds:dist*k/speed}}
+function fmt(sec){sec=Math.max(0,Math.floor(sec));let h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return [h,m,s].map(v=>String(v).padStart(2,"0")).join(":")}
+function showErr(e){alert(e.message||"Bilgileri kontrol et.")}
+let distanceEnd=null,lockEnd=null;
+$("calcDistance").onclick=()=>{try{let d=getData("d");distanceEnd=Date.now()+d.seconds*1000;$("dDist").textContent=d.dist.toFixed(1);$("dSpeed").textContent=d.speed.toFixed(1);$("dDuration").textContent=fmt(d.seconds);$("dArrival").textContent="Tahmini varış: "+new Date(distanceEnd).toLocaleString("tr-TR");$("distanceResult").classList.add("show");tick()}catch(e){showErr(e)}};
+$("calcLock").onclick=()=>{try{let d=getData("l"),arrival=new Date($("lArrival").value);if(!$("lArrival").value||isNaN(arrival))throw Error("Saldırının varış tarihini ve saatini gir.");lockEnd=arrival.getTime()+d.seconds*1000;$("lDist").textContent=d.dist.toFixed(1);$("lSpeed").textContent=d.speed.toFixed(1);$("lDuration").textContent=fmt(d.seconds);$("lReturn").textContent="Tahmini dönüş / kilit zamanı: "+new Date(lockEnd).toLocaleString("tr-TR");$("lockResult").classList.add("show");tick()}catch(e){showErr(e)}};
+function updateTimer(el,end){if(!end){$(el).textContent="—";return}let left=(end-Date.now())/1000;$(el).parentElement.classList.toggle("warn",left<=60&&left>10);$(el).parentElement.classList.toggle("danger",left<=10);$(el).textContent=left<=0?"00:00:00":fmt(left)}
+function tick(){updateTimer("dCountdown",distanceEnd);updateTimer("lCountdown",lockEnd)}
+setInterval(tick,250);
+if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{})); }
+</script>
+</body></html>
